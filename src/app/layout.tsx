@@ -16,6 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nusantarenz-aiconnect.vercel.app"),
   title: "Nusantarenz Kitchen & Coffee",
   description:
     "Indonesian cooking and archipelago coffee in Kemang, BSD Breeze, and Menteng.",

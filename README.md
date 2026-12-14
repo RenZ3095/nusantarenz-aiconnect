@@ -1,5 +1,7 @@
 # Nusantarenz Kitchen & Coffee
 
+**Live demo:** [nusantarenz-aiconnect.vercel.app](https://nusantarenz-aiconnect.vercel.app/)
+
 A Next.js reference app for a fictional Indonesian restaurant group with branches in Kemang, BSD Breeze, and Menteng. Menu, location, availability, and reservation data are simulated; reservations are held in memory and do not reach a real restaurant.
 
 ## Run locally
@@ -33,7 +35,7 @@ The app uses `@tensorpass/aiconnect` and `@tensorpass/aiconnect-react` v0.1.23 f
 
 The first four tools are marked `readOnlyHint: true`. The reservation store is process-local and resets when the server restarts.
 
-Claude Sonnet Low was verified for the reservation flow. Gemini compatibility remains a follow-up check.
+Claude Sonnet Low was verified end-to-end for the full discovery-to-reservation flow. Gemini tool-calling follow-up behavior is tracked in [tensorpass/aiconnect#409](https://github.com/tensorpass/aiconnect/issues/409).
 
 For a direct endpoint check, start the app and run:
 
