@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@tensorpass/aiconnect-react/styles.css";
+@import "@tensorpass/aiconnect-react/parts.css";
+@import "@tensorpass/aiconnect-react/launchers.css";
+
+:root {
+  --nrz-paper: #faf9f6;
+  --nrz-pandan: #12352b;
+  --nrz-ink: #161a18;
+
+  /* Align TensorPass AI Connect tokens with Nusantarenz's calm botanical palette */
+  --aic-bg: #faf9f6;
+  --aic-surface: #f2f0ea;
+  --aic-surface-muted: #e8e5dd;
+  --aic-border: #e3e1db;
+  --aic-text: #161a18;
+  --aic-text-muted: #565e5a;
+  --aic-accent: #12352b;
+  --aic-accent-contrast: #faf9f6;
+  --aic-radius: 10px;
+  --aic-font: var(--font-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--nrz-paper);
+    color: var(--nrz-ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--nrz-paper);
+    color: var(--nrz-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nrz-pandan);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+/* Ensure AI Connect composer input/textarea never clips single-line placeholders vertically */
+.aic-composer textarea,
+.aic-composer input,
+.aic-search-input {
+  line-height: 1.45;
+}

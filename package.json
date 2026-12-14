@@ -1,0 +1,33 @@
+{
+  "name": "nusantarenz-aiconnect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --ext .ts,.tsx src scripts",
+    "test:tools": "node --experimental-strip-types scripts/test-tools.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@tensorpass/aiconnect": "0.1.23",
+    "@tensorpass/aiconnect-react": "0.1.23",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.29",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}
