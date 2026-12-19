@@ -66,36 +66,36 @@ export function renderReservationApproval(call: ToolCall): React.ReactNode {
   const zone = displayText(args.zone, "Best available seating");
 
   return (
-    <div className="mt-2 rounded-lg border border-[#E3E1DB] bg-[#F2F0EA] p-3 text-xs text-[#161A18]">
-      <div className="flex items-center gap-1.5 font-semibold text-[#12352B]">
+    <div className="mt-2 rounded-sm border border-[#DDDAD2] bg-[#F3F1EC] p-3 text-xs text-[#141210]">
+      <div className="flex items-center gap-1.5 font-semibold text-[#1D2D44]">
         <ShieldCheck className="h-4 w-4" />
         <span>Confirm simulated reservation</span>
       </div>
       <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5">
         <div>
-          <dt className="text-[11px] text-[#565E5A]">Branch</dt>
+          <dt className="text-[11px] text-[#5C5852]">Branch</dt>
           <dd className="font-medium">{branch}</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#565E5A]">Party size</dt>
+          <dt className="text-[11px] text-[#5C5852]">Party size</dt>
           <dd className="font-medium">{partySize} guests</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#565E5A]">Date &amp; time</dt>
+          <dt className="text-[11px] text-[#5C5852]">Date &amp; time</dt>
           <dd className="font-medium">
             {date}, {time} WIB
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#565E5A]">Seating</dt>
+          <dt className="text-[11px] text-[#5C5852]">Seating</dt>
           <dd className="font-medium">{zone}</dd>
         </div>
         <div className="col-span-2">
-          <dt className="text-[11px] text-[#565E5A]">Guest name</dt>
+          <dt className="text-[11px] text-[#5C5852]">Guest name</dt>
           <dd className="font-medium">{guestName}</dd>
         </div>
       </dl>
-      <p className="mt-2.5 border-t border-[#E3E1DB] pt-2 text-[11px] text-[#565E5A]">
+      <p className="mt-2.5 border-t border-[#DDDAD2] pt-2 text-[11px] text-[#5C5852]">
         Submitted only after you approve.
       </p>
     </div>
@@ -114,32 +114,32 @@ function renderSingleActivity(activity: ToolActivity, index: number): React.Reac
     return (
       <div
         key={`${toolName}-${index}`}
-        className="rounded-lg border border-[#E3E1DB] bg-[#FAF9F6] p-3 text-xs"
+        className="rounded-sm border border-[#DDDAD2] bg-white p-3 text-xs"
       >
-        <div className="mb-2 flex items-center gap-1.5 font-semibold text-[#12352B]">
+        <div className="mb-2 flex items-center gap-1.5 font-semibold text-[#1D2D44]">
           <UtensilsCrossed className="h-3.5 w-3.5" />
           <span>Menu matches ({items.length})</span>
         </div>
-        <div className="divide-y divide-[#E3E1DB]">
+        <div className="divide-y divide-[#DDDAD2]">
           {items.slice(0, 4).map((item) => (
             <div
               key={displayText(item.id, `${toolName}-${index}`)}
               className="flex items-start justify-between gap-3 py-2 first:pt-0 last:pb-0"
             >
               <div>
-                <p className="font-semibold text-[#161A18]">{displayText(item.name)}</p>
+                <p className="font-semibold text-[#141210]">{displayText(item.name)}</p>
                 {typeof item.indonesianSubtitle === "string" ? (
-                  <p className="text-[11px] italic text-[#565E5A]">
+                  <p className="text-[11px] italic text-[#5C5852]">
                     {displayText(item.indonesianSubtitle)}
                   </p>
                 ) : null}
-                <p className="mt-0.5 text-[11px] text-[#565E5A]">
-                  {Array.isArray(item.allergens) && item.allergens.some((allergen) => typeof allergen === "string")
-                    ? `Contains ${item.allergens.filter((allergen): allergen is string => typeof allergen === "string").join(", ")}`
+                <p className="mt-0.5 text-[11px] text-[#5C5852]">
+                  {Array.isArray(item.allergens) && item.allergens.length > 0
+                    ? `Contains ${item.allergens.filter((a) => typeof a === "string").join(", ")}`
                     : "No top-8 allergens"}
                 </p>
               </div>
-              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-[#161A18]">
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-[#141210]">
                 {displayText(item.priceFormatted)}
               </span>
             </div>
@@ -150,32 +150,37 @@ function renderSingleActivity(activity: ToolActivity, index: number): React.Reac
   }
 
   if (toolName === "check_availability" && Array.isArray(data.availableSlots)) {
-    const slots = data.availableSlots.filter(isRecord).filter((slot) => typeof slot.time === "string");
+    const slots = data.availableSlots.filter(isRecord);
     return (
       <div
         key={`${toolName}-${index}`}
-        className="rounded-lg border border-[#E3E1DB] bg-[#FAF9F6] p-3 text-xs"
+        className="rounded-sm border border-[#DDDAD2] bg-white p-3 text-xs"
       >
-        <div className="mb-2 flex items-center gap-1.5 font-semibold text-[#12352B]">
+        <div className="mb-2 flex items-center gap-1.5 font-semibold text-[#1D2D44]">
           <Clock className="h-3.5 w-3.5" />
           <span>
-            {String(data.branchName ?? "Branch")} ({String(data.date ?? "Today")})
+            {displayText(data.branchName, "Branch")} ({displayText(data.date, "Today")})
           </span>
         </div>
         {slots.length === 0 ? (
-          <p className="text-[#565E5A]">No open tables match that party size.</p>
+          <p className="text-[#5C5852]">No open tables match that party size.</p>
         ) : (
           <div className="flex flex-wrap gap-1.5">
-            {slots.map((slot) => (
-              <span
-                key={`${displayText(slot.time)}-${displayText(slot.zone)}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#E3E1DB] bg-[#F2F0EA] px-2.5 py-1 text-[11px] text-[#161A18]"
-              >
-                <strong className="tabular-nums">{displayText(slot.time)}</strong>
-                <span>{displayText(slot.zone, "Seating")}</span>
-                <span className="text-[#12352B]">({displayText(slot.tablesLeft, "Availability varies")} left)</span>
-              </span>
-            ))}
+            {slots.map((slot, slotIdx) => {
+              const time = displayText(slot.time, "--:--");
+              const zone = displayText(slot.zone, "Seating");
+              const tablesLeft = displayText(slot.tablesLeft, "0");
+              return (
+                <span
+                  key={`${time}-${zone}-${slotIdx}`}
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#DDDAD2] bg-[#F3F1EC] px-2.5 py-1 text-[11px] text-[#141210]"
+                >
+                  <strong className="tabular-nums">{time}</strong>
+                  <span>{zone}</span>
+                  <span className="text-[#1D2D44]">({tablesLeft} left)</span>
+                </span>
+              );
+            })}
           </div>
         )}
       </div>
@@ -185,22 +190,29 @@ function renderSingleActivity(activity: ToolActivity, index: number): React.Reac
   if (toolName === "reserve_table" && data.ok === true && isRecord(data.reservation)) {
     const r = data.reservation;
     const duplicatePrevented = data.duplicatePrevented === true;
+    const bookingCode = displayText(r.bookingCode, "Confirmed");
+    const guestName = displayText(r.guestName, "Guest");
+    const partySize = displayText(r.partySize, "2");
+    const branchName = displayText(r.branchName, "Selected branch");
+    const zone = displayText(r.zone, "Seating");
+    const date = displayText(r.date, "Today");
+    const time = displayText(r.time, "19:30");
+
     return (
       <div
         key={`${toolName}-${index}`}
-        className="rounded-lg border border-[#12352B]/25 bg-[#12352B]/8 p-3 text-xs text-[#161A18]"
+        className="rounded-sm border border-[#1D2D44]/30 bg-[#1D2D44]/8 p-3 text-xs text-[#141210]"
       >
-        <div className="flex items-center gap-1.5 font-semibold text-[#12352B]">
+        <div className="flex items-center gap-1.5 font-semibold text-[#1D2D44]">
           <CheckCircle2 className="h-4 w-4" />
           <span>
             {duplicatePrevented
-              ? `Already booked, showing existing reservation (${displayText(r.bookingCode, "existing booking")})`
-              : `Simulated reservation confirmed (${displayText(r.bookingCode, "booking received")})`}
+              ? `Already booked, showing existing reservation (${bookingCode})`
+              : `Simulated reservation confirmed (${bookingCode})`}
           </span>
         </div>
-        <p className="mt-1 text-[#161A18]">
-          {displayText(r.guestName, "Guest")}, {displayText(r.partySize, "2")} guests at {displayText(r.branchName, "the selected branch")} ({displayText(r.zone, "seating to be confirmed")}) on{" "}
-          {displayText(r.date, "the selected date")} at {displayText(r.time, "the selected time")} WIB.
+        <p className="mt-1 text-[#141210]">
+          {guestName}, {partySize} guests at {branchName} ({zone}) on {date} at {time} WIB.
         </p>
       </div>
     );
@@ -208,20 +220,24 @@ function renderSingleActivity(activity: ToolActivity, index: number): React.Reac
 
   if (toolName === "list_locations" && Array.isArray(data.locations)) {
     const locs = data.locations.filter(isRecord).filter((loc) => typeof loc.name === "string");
+    if (locs.length === 0) return null;
     return (
       <div
         key={`${toolName}-${index}`}
-        className="rounded-lg border border-[#E3E1DB] bg-[#FAF9F6] p-3 text-xs"
+        className="rounded-sm border border-[#DDDAD2] bg-white p-3 text-xs"
       >
-        <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-[#12352B]">
+        <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-[#1D2D44]">
           <MapPin className="h-3.5 w-3.5" />
           <span>Nusantarenz branches</span>
         </div>
-        <ul className="divide-y divide-[#E3E1DB]">
-          {locs.map((loc) => (
-            <li key={displayText(loc.id, `${toolName}-${index}`)} className="flex items-center justify-between gap-2 py-1.5 first:pt-0 last:pb-0">
-              <span className="font-medium text-[#161A18]">{displayText(loc.name)}</span>
-              <span className="text-[11px] text-[#565E5A]">{displayText(loc.hours)}</span>
+        <ul className="divide-y divide-[#DDDAD2]">
+          {locs.map((loc, locIdx) => (
+            <li
+              key={displayText(loc.id, `${toolName}-${locIdx}`)}
+              className="flex items-center justify-between gap-2 py-1.5 first:pt-0 last:pb-0"
+            >
+              <span className="font-medium text-[#141210]">{displayText(loc.name)}</span>
+              <span className="text-[11px] text-[#5C5852]">{displayText(loc.hours)}</span>
             </li>
           ))}
         </ul>
@@ -233,7 +249,7 @@ function renderSingleActivity(activity: ToolActivity, index: number): React.Reac
 }
 
 export function renderRestaurantToolResults(turn: ChatTurn): React.ReactNode {
-  const rendered = (turn?.tools ?? [])
+  const rendered = turn.tools
     .map((activity, idx) => renderSingleActivity(activity, idx))
     .filter(Boolean);
 

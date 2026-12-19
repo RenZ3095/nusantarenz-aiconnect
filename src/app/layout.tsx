@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { AiConnectShell } from "@/components/AiConnectShell";
 
-const newsreader = Newsreader({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -19,11 +21,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nusantarenz-aiconnect.vercel.app"),
   title: "Nusantarenz Kitchen & Coffee",
   description:
-    "Indonesian cooking and archipelago coffee in Kemang, BSD Breeze, and Menteng.",
+    "Indonesian cooking over ember and single-origin coffee across Kemang, BSD Breeze, and Menteng.",
   openGraph: {
     title: "Nusantarenz Kitchen & Coffee",
     description:
-      "Indonesian cooking and archipelago coffee in Kemang, BSD Breeze, and Menteng.",
+      "Indonesian cooking over ember and single-origin coffee across Kemang, BSD Breeze, and Menteng.",
     type: "website",
     images: [
       {
@@ -45,7 +47,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${dmSans.variable}`}
+      className={`${cormorant.variable} ${instrumentSans.variable}`}
     >
       <body>
         <AiConnectShell>{children}</AiConnectShell>

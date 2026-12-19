@@ -1,17 +1,29 @@
+import Image from "next/image";
 import { LocationCards } from "@/components/LocationCards";
 
 export default function LocationsPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
-      <header className="max-w-2xl space-y-2">
-        <h1 className="font-display text-3xl font-medium tracking-tight text-[#161A18] sm:text-4xl">
-          Locations and tables
+    <div className="mx-auto max-w-7xl space-y-12 px-5 py-12 sm:px-8 sm:py-16">
+      <header className="max-w-2xl space-y-3">
+        <h1 className="font-display text-4xl font-normal tracking-tight text-[#141210] sm:text-5xl">
+          Three houses
         </h1>
-        <p className="text-sm leading-relaxed text-[#565E5A] sm:text-base">
-          Three dining houses across Greater Jakarta. Choose Check tables to see sample seating
-          times and try a simulated reservation.
+        <p className="text-sm leading-relaxed text-[#5C5852] sm:text-base">
+          Kemang, BSD Breeze, and Menteng. Select Check tables on any house to view open seating
+          slots and confirm a simulated reservation.
         </p>
       </header>
+
+      <div className="overflow-hidden border border-[#DDDAD2] bg-[#F3F1EC]">
+        <Image
+          src="/images/courtyard-house.jpg"
+          alt="Teakwood dining pavilion and tropical courtyard at Nusantarenz"
+          width={1344}
+          height={756}
+          sizes="(max-width: 1280px) 100vw, 1216px"
+          className="aspect-[21/9] w-full object-cover"
+        />
+      </div>
 
       <LocationCards />
     </div>

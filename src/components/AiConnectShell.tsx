@@ -76,88 +76,101 @@ export function AiConnectShell({ children }: { children: React.ReactNode }) {
   );
 
   const navItems = [
-    { href: "/", label: "Dining" },
     { href: "/menu", label: "Menu" },
-    { href: "/locations", label: "Locations" },
+    { href: "/locations", label: "Houses" },
   ];
 
   return (
     <AiConnectProvider client={client} locale="en">
       <NusantarenzAiContext.Provider value={contextValue}>
-        <div className="flex min-h-screen flex-col">
-          <header className="sticky top-0 z-30 border-b border-[#E3E1DB] bg-[#FAF9F6]/95 backdrop-blur-sm">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-              <Link
-                href="/"
-                className="font-display text-xl font-medium tracking-tight text-[#161A18]"
-              >
-                Nusantarenz
-              </Link>
-
-              <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
-                {navItems.map((item) => {
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`border-b-2 py-1 text-sm transition-colors ${
-                        active
-                          ? "border-[#12352B] font-medium text-[#161A18]"
-                          : "border-transparent text-[#565E5A] hover:text-[#161A18]"
-                      }`}
-              aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setPanelOpen(true)}
-                  className="rounded-lg border border-[#E3E1DB] bg-[#FAF9F6] px-3.5 py-1.5 text-sm font-medium text-[#161A18] transition hover:border-[#12352B] hover:text-[#12352B]"
+        <div className="flex min-h-screen flex-col bg-white text-[#141210]">
+          <header className="sticky top-0 z-30 border-b border-[#DDDAD2] bg-white/95 backdrop-blur-sm">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+              <div className="flex items-center gap-3.5">
+                <Link
+                  href="/"
+                  className="font-display text-2xl font-medium tracking-[-0.02em] text-[#141210]"
                 >
-                  Concierge
-                </button>
+                  Nusantarenz
+                </Link>
+                <span className="hidden h-4 w-px bg-[#DDDAD2] sm:inline-block" aria-hidden="true" />
+                <span className="hidden text-xs text-[#5C5852] sm:inline">Jakarta</span>
+              </div>
+
+              <div className="flex items-center gap-5 sm:gap-7">
+                <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+                  {navItems.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`border-b py-0.5 text-sm transition-colors ${
+                          active
+                            ? "border-[#141210] font-medium text-[#141210]"
+                            : "border-transparent text-[#5C5852] hover:text-[#141210]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => setPanelOpen(true)}
+                    className="border-b border-transparent py-0.5 text-sm text-[#5C5852] transition-colors hover:text-[#141210]"
+                  >
+                    Reserve
+                  </button>
+                </nav>
+
                 <ConnectButton />
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-6 border-t border-[#E3E1DB] px-4 py-2 md:hidden">
+            <div className="flex items-center justify-center gap-7 border-t border-[#DDDAD2] px-5 py-2 md:hidden">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`text-xs ${
-                      active ? "font-semibold text-[#12352B]" : "text-[#565E5A]"
-                    }`}
                     aria-current={active ? "page" : undefined}
+                    className={`text-xs ${
+                      active ? "font-semibold text-[#141210]" : "text-[#5C5852]"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => setPanelOpen(true)}
+                className="text-xs text-[#5C5852] hover:text-[#141210]"
+              >
+                Reserve
+              </button>
             </div>
           </header>
 
           <main className="flex-1">{children}</main>
 
-          <footer className="border-t border-[#E3E1DB] bg-[#F2F0EA]/60">
-            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-[#565E5A] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div className="space-y-1">
-                <p className="font-display text-sm font-medium text-[#161A18]">
+          <footer className="border-t border-white/10 bg-[#141210] text-[#E6E2DA]">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 text-xs sm:flex-row sm:items-end sm:justify-between sm:px-8">
+              <div className="space-y-2">
+                <p className="font-display text-xl font-normal text-white">
                   Nusantarenz Kitchen &amp; Coffee
                 </p>
-                <p>
-                  Fictional restaurant details and simulated reservations. Please confirm allergens
-                  with restaurant staff.
+                <p className="text-[#A8A39A]">
+                  Kemang, BSD Breeze, and Menteng. Open daily from 10:00 WIB.
                 </p>
               </div>
+              <p className="max-w-md text-[#A8A39A] sm:text-right">
+                Fictional restaurant details and simulated reservations. Please confirm allergens
+                with restaurant staff.
+              </p>
             </div>
           </footer>
 
@@ -172,7 +185,7 @@ export function AiConnectShell({ children }: { children: React.ReactNode }) {
             title="Nusantarenz Concierge"
             intro="Ask about branches in Kemang, BSD Breeze, or Menteng, filter dishes by allergens, or book a simulated table with approval."
             placeholder="Ask about dishes or allergens"
-            launcherLabel="Concierge"
+            launcherLabel="Reserve"
             suggestions={[
               "Show me vegetarian dishes without peanuts",
               `Check tables at Kemang for 4 guests on ${tomorrow} at 19:30`,

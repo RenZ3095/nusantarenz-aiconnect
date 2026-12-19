@@ -4,41 +4,45 @@
 @import "@tensorpass/aiconnect-react/launchers.css";
 
 :root {
-  --nrz-paper: #faf9f6;
-  --nrz-pandan: #12352b;
-  --nrz-ink: #161a18;
+  --nrz-white: #ffffff;
+  --nrz-teak: #141210;
+  --nrz-linen: #f3f1ec;
+  --nrz-indigo: #1d2d44;
+  --nrz-indigo-hover: #142032;
+  --nrz-stone: #5c5852;
+  --nrz-rule: #dddad2;
 
-  /* Align TensorPass AI Connect tokens with Nusantarenz's calm botanical palette */
-  --aic-bg: #faf9f6;
-  --aic-surface: #f2f0ea;
-  --aic-surface-muted: #e8e5dd;
-  --aic-border: #e3e1db;
-  --aic-text: #161a18;
-  --aic-text-muted: #565e5a;
-  --aic-accent: #12352b;
-  --aic-accent-contrast: #faf9f6;
-  --aic-radius: 10px;
+  /* Align TensorPass AI Connect tokens with Nusantarenz's architectural palette */
+  --aic-bg: #ffffff;
+  --aic-surface: #f3f1ec;
+  --aic-surface-muted: #e9e6de;
+  --aic-border: #dddad2;
+  --aic-text: #141210;
+  --aic-text-muted: #5c5852;
+  --aic-accent: #1d2d44;
+  --aic-accent-contrast: #ffffff;
+  --aic-radius: 2px;
   --aic-font: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: var(--nrz-paper);
-    color: var(--nrz-ink);
+    background-color: var(--nrz-white);
+    color: var(--nrz-teak);
     font-family: var(--font-sans), system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--nrz-paper);
-    color: var(--nrz-ink);
+    background-color: var(--nrz-white);
+    color: var(--nrz-teak);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
-    outline: 2px solid var(--nrz-pandan);
+    outline: 2px solid var(--nrz-indigo);
     outline-offset: 3px;
   }
 

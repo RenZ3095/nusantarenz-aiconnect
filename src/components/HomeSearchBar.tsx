@@ -26,31 +26,35 @@ export function HomeSearchBar() {
   );
 
   return (
-    <section className="border-y border-[#E3E1DB] py-8">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-xl font-medium text-[#161A18]">
-          Ask the dining concierge
-        </h2>
-        <p className="text-xs text-[#565E5A]">
-          Search dishes, filter allergens, or check table times at any of our three houses.
-        </p>
-      </div>
+    <section className="border-b border-[#DDDAD2] bg-[#F3F1EC] py-12">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[4fr_8fr] lg:items-start">
+        <div className="space-y-2">
+          <h2 className="font-display text-3xl font-normal tracking-tight text-[#141210]">
+            Ask before you book
+          </h2>
+          <p className="text-sm leading-relaxed text-[#5C5852]">
+            Filter dishes by allergens, compare our three dining houses, or check table times.
+          </p>
+        </div>
 
-      <AiSearch
-        mcp="/api/mcp"
-        system={NUSANTARENZ_SYSTEM_PROMPT}
-        placeholder="Ask about dishes or allergens"
-        guards={{ visibleTools: [] }}
-        suggestions={suggestions}
-        toolLabels={NUSANTARENZ_TOOL_LABELS}
-        approval={{
-          mode: "ask",
-          rules: [{ tool: "reserve_table", effect: "ask" }],
-        }}
-        approvalDetails={renderReservationApproval}
-        renderToolResults={(turn) => renderRestaurantToolResults(turn)}
-        credit={{}}
-      />
+        <div>
+          <AiSearch
+            mcp="/api/mcp"
+            system={NUSANTARENZ_SYSTEM_PROMPT}
+            placeholder="Ask about dishes or allergens"
+            guards={{ visibleTools: [] }}
+            suggestions={suggestions}
+            toolLabels={NUSANTARENZ_TOOL_LABELS}
+            approval={{
+              mode: "ask",
+              rules: [{ tool: "reserve_table", effect: "ask" }],
+            }}
+            approvalDetails={renderReservationApproval}
+            renderToolResults={(turn) => renderRestaurantToolResults(turn)}
+            credit={{}}
+          />
+        </div>
+      </div>
     </section>
   );
 }

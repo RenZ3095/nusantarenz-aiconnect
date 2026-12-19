@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AiChatInline } from "@tensorpass/aiconnect-react";
-import { formatIdr, MENU_ITEMS, type MenuCategory } from "@/lib/restaurant";
+import { formatIdr, MENU_ITEMS, type MenuCategory, type MenuItem } from "@/lib/restaurant";
 import {
   NUSANTARENZ_SYSTEM_PROMPT,
   NUSANTARENZ_TOOL_LABELS,
@@ -21,7 +21,56 @@ const CATEGORIES: Array<{ id: MenuCategory | "all"; label: string }> = [
   { id: "desserts", label: "Desserts" },
 ];
 
+const CHAPTER_LABELS: Record<MenuCategory, string> = {
+  mains: "Mains from the kitchen",
+  shareables: "For the table",
+  coffee: "Coffee and botanical tonics",
+  desserts: "Sweets",
+};
+
 const ALLERGEN_FILTERS = ["peanuts", "shellfish", "dairy", "gluten", "soy"];
+
+function DishRow({
+  item,
+  onAsk,
+}: {
+  item: MenuItem;
+  onAsk: (item: MenuItem) => void;
+}) {
+  return (
+    <article className="py-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <div>
+          <h3 className="font-display text-xl font-medium text-[#141210]">
+            {item.name}
+          </h3>
+          <p className="text-xs italic text-[#5C5852]">{item.indonesianSubtitle}</p>
+        </div>
+        <span className="shrink-0 text-sm font-medium tabular-nums text-[#141210]">
+          {formatIdr(item.priceIdr)}
+        </span>
+      </div>
+
+      <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">{item.description}</p>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-[#5C5852]">
+          {item.dietary.slice(0, 3).join(", ")}.{" "}
+          {item.allergens.length > 0
+            ? `Contains ${item.allergens.join(", ")}.`
+            : "Free of top-8 allergens."}
+        </span>
+        <button
+          type="button"
+          onClick={() => onAsk(item)}
+          className="font-medium text-[#1D2D44] underline underline-offset-4 hover:text-[#141210]"
+        >
+          Ask about this dish
+        </button>
+      </div>
+    </article>
+  );
+}
 
 export function MenuExplorer() {
   const { askPanel } = useNusantarenzAi();
@@ -49,11 +98,26 @@ export function MenuExplorer() {
     });
   }, [category, excludedAllergens]);
 
+  const handleAskDish = (item: MenuItem) => {
+    askPanel(`Is "${item.name}" available at Kemang and what allergens does it contain?`);
+  };
+
+  const groupedChapters = useMemo(() => {
+    const order: MenuCategory[] = ["mains", "shareables", "coffee", "desserts"];
+    return order
+      .map((cat) => ({
+        category: cat,
+        title: CHAPTER_LABELS[cat],
+        items: filteredItems.filter((item) => item.category === cat),
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [filteredItems]);
+
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-start">
+    <div className="grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-start">
       <div>
-        <div className="mb-6 space-y-4 border-b border-[#E3E1DB] pb-5">
-          <div className="flex flex-wrap gap-5">
+        <div className="mb-8 space-y-4 border-b border-[#DDDAD2] pb-5">
+          <div className="flex flex-wrap gap-6">
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
               return (
@@ -64,8 +128,8 @@ export function MenuExplorer() {
                   aria-pressed={active}
                   className={`border-b-2 pb-1.5 text-sm transition ${
                     active
-                      ? "border-[#12352B] font-semibold text-[#161A18]"
-                      : "border-transparent text-[#565E5A] hover:text-[#161A18]"
+                      ? "border-[#141210] font-medium text-[#141210]"
+                      : "border-transparent text-[#5C5852] hover:text-[#141210]"
                   }`}
                 >
                   {cat.label}
@@ -75,7 +139,7 @@ export function MenuExplorer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#565E5A]">Hide dishes containing:</span>
+            <span className="text-xs text-[#5C5852]">Exclude:</span>
             {ALLERGEN_FILTERS.map((allergen) => {
               const active = excludedAllergens.includes(allergen);
               return (
@@ -84,10 +148,10 @@ export function MenuExplorer() {
                   type="button"
                   onClick={() => toggleAllergen(allergen)}
                   aria-pressed={active}
-                  className={`rounded-md border px-2.5 py-1 text-xs capitalize transition ${
+                  className={`rounded-sm border px-2.5 py-1 text-xs capitalize transition ${
                     active
-                      ? "border-[#12352B] bg-[#12352B] font-medium text-[#FAF9F6]"
-                      : "border-[#E3E1DB] bg-[#FAF9F6] text-[#161A18] hover:border-[#12352B]"
+                      ? "border-[#1D2D44] bg-[#1D2D44] font-medium text-white"
+                      : "border-[#DDDAD2] bg-white text-[#141210] hover:border-[#141210]"
                   }`}
                 >
                   {allergen}
@@ -97,70 +161,53 @@ export function MenuExplorer() {
           </div>
         </div>
 
-        <div className="divide-y divide-[#E3E1DB]">
-          {filteredItems.length === 0 ? (
-            <div className="py-8">
-              <h2 className="font-display text-lg font-medium text-[#161A18]">No dishes match these filters</h2>
-              <p className="mt-1 text-sm text-[#565E5A]">Try a different category or clear the allergens you selected.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory("all");
-                  setExcludedAllergens([]);
-                }}
-                className="mt-3 text-sm font-medium text-[#12352B] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12352B]"
-              >
-                Clear filters
-              </button>
-            </div>
-          ) : null}
-          {filteredItems.map((item) => (
-            <article key={item.id} className="py-5 first:pt-1">
-              <div className="flex items-baseline justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-lg font-medium text-[#161A18]">
-                    {item.name}
-                  </h2>
-                  <p className="text-xs italic text-[#565E5A]">
-                    {item.indonesianSubtitle}
-                  </p>
+        {filteredItems.length === 0 ? (
+          <div className="border-b border-[#DDDAD2] py-8">
+            <h2 className="font-display text-2xl font-normal text-[#141210]">
+              No dishes match these filters
+            </h2>
+            <p className="mt-1 text-sm text-[#5C5852]">
+              Try a different category or clear the allergens you selected.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setCategory("all");
+                setExcludedAllergens([]);
+              }}
+              className="mt-3 text-sm font-medium text-[#1D2D44] underline underline-offset-4"
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : category === "all" ? (
+          <div className="space-y-10">
+            {groupedChapters.map((chapter) => (
+              <section key={chapter.category} className="space-y-1">
+                <h2 className="font-display border-b border-[#141210] pb-2 text-2xl font-normal text-[#141210]">
+                  {chapter.title}
+                </h2>
+                <div className="divide-y divide-[#DDDAD2]">
+                  {chapter.items.map((item) => (
+                    <DishRow key={item.id} item={item} onAsk={handleAskDish} />
+                  ))}
                 </div>
-                <span className="shrink-0 text-sm font-semibold tabular-nums text-[#161A18]">
-                  {formatIdr(item.priceIdr)}
-                </span>
-              </div>
-
-              <p className="mt-2 text-sm leading-relaxed text-[#565E5A]">
-                {item.description}
-              </p>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-[#565E5A]">
-                  {item.dietary.slice(0, 3).join(", ")}. {item.allergens.length > 0
-                    ? `Contains ${item.allergens.join(", ")}.`
-                    : "Free of top-8 allergens."}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    askPanel(
-                      `Is "${item.name}" available at Kemang and what allergens does it contain?`
-                    )
-                  }
-                  className="font-medium text-[#12352B] hover:underline"
-                >
-                  Ask about this dish
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="divide-y divide-[#DDDAD2]">
+            {filteredItems.map((item) => (
+              <DishRow key={item.id} item={item} onAsk={handleAskDish} />
+            ))}
+          </div>
+        )}
       </div>
 
       <aside className="lg:sticky lg:top-24">
-        <div className="sm:p-1">
-          <h2 className="font-display mb-3 text-lg font-medium text-[#161A18]">
-            Allergen and menu assistant
+        <div className="border border-[#DDDAD2] bg-[#F3F1EC] p-5">
+          <h2 className="font-display mb-3 text-2xl font-normal text-[#141210]">
+            Menu and allergen desk
           </h2>
           <AiChatInline
             mcp="/api/mcp"
