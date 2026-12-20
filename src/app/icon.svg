@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="2" fill="#141210" />
+  <rect width="32" height="32" rx="0" fill="#11100E" />
+  <rect x="24" y="4" width="4" height="4" fill="#C23B22" />
   <text
-    x="16"
+    x="15"
     y="22.5"
     text-anchor="middle"
     font-family="Georgia, 'Times New Roman', serif"
     font-size="20"
     font-weight="600"
-    fill="#FFFFFF"
+    fill="#EAE4D7"
   >
     N
   </text>

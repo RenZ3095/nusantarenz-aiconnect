@@ -7,25 +7,28 @@ export function LocationCards() {
   const { askPanel } = useNusantarenzAi();
 
   return (
-    <div className="divide-y divide-[#DDDAD2] border-y border-[#DDDAD2]">
-      {LOCATIONS.map((loc) => (
+    <div className="divide-y divide-[#CFC7B8] border-y border-[#11100E]">
+      {LOCATIONS.map((loc, idx) => (
         <article
           key={loc.id}
           className="grid gap-6 py-9 md:grid-cols-[1fr_1.4fr_auto] md:items-start"
         >
           <div className="space-y-1">
-            <p className="text-xs font-medium text-[#1D2D44]">{loc.city}</p>
-            <h2 className="font-display text-3xl font-normal text-[#141210]">
+            <div className="flex items-baseline gap-2 text-xs">
+              <span className="font-semibold text-[#C23B22] tabular-nums">0{idx + 1}</span>
+              <span className="text-[#57524A]">{loc.city}</span>
+            </div>
+            <h2 className="font-display text-3xl font-normal text-[#11100E]">
               {loc.name}
             </h2>
-            <p className="pt-1 text-xs text-[#5C5852]">{loc.hours}</p>
-            <p className="text-xs text-[#5C5852]">{loc.phone}</p>
+            <p className="pt-1 text-xs text-[#57524A] tabular-nums">{loc.hours}</p>
+            <p className="text-xs text-[#57524A] tabular-nums">{loc.phone}</p>
           </div>
 
           <div className="space-y-2.5 text-sm">
-            <p className="leading-relaxed text-[#5C5852]">{loc.vibe}</p>
-            <p className="text-xs font-medium text-[#141210]">{loc.address}</p>
-            <p className="text-xs text-[#5C5852]">
+            <p className="leading-relaxed text-[#57524A]">{loc.vibe}</p>
+            <p className="text-xs font-medium text-[#11100E]">{loc.address}</p>
+            <p className="text-xs text-[#57524A]">
               {loc.seatingCapacity} seats, 100% halal certified. {loc.features.join(", ")}.
             </p>
           </div>
@@ -36,14 +39,14 @@ export function LocationCards() {
               onClick={() =>
                 askPanel(`Check available tables at ${loc.name} for 4 guests tonight.`)
               }
-              className="rounded-sm bg-[#1D2D44] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#142032]"
+              className="bg-[#11100E] px-5 py-2.5 text-sm font-medium text-[#EAE4D7] transition-colors hover:bg-[#C23B22]"
             >
               Check tables
             </button>
             <button
               type="button"
               onClick={() => askPanel(`Show signature dishes available at ${loc.name}.`)}
-              className="text-xs font-medium text-[#1D2D44] underline underline-offset-4 hover:text-[#141210]"
+              className="text-xs font-medium text-[#11100E] underline underline-offset-4 hover:text-[#C23B22]"
             >
               Ask about the menu
             </button>

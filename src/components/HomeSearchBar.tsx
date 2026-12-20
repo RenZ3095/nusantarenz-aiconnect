@@ -26,18 +26,22 @@ export function HomeSearchBar() {
   );
 
   return (
-    <section className="border-b border-[#DDDAD2] bg-[#F3F1EC] py-12">
+    <section className="border-b border-[#11100E] bg-[#F4F0E6] py-14">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[4fr_8fr] lg:items-start">
-        <div className="space-y-2">
-          <h2 className="font-display text-3xl font-normal tracking-tight text-[#141210]">
-            Ask before you book
+        <div className="space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#11100E]">
+            <span className="h-2 w-2 bg-[#C23B22]" aria-hidden="true" />
+            <span>The Concierge Desk</span>
+          </div>
+          <h2 className="font-display text-3xl font-normal leading-[1.08] tracking-tight text-[#11100E] sm:text-4xl">
+            Tell the desk what your table needs
           </h2>
-          <p className="text-sm leading-relaxed text-[#5C5852]">
+          <p className="text-sm leading-relaxed text-[#57524A]">
             Filter dishes by allergens, compare our three dining houses, or check table times.
           </p>
         </div>
 
-        <div>
+        <div className="nrz-search-frame">
           <AiSearch
             mcp="/api/mcp"
             system={NUSANTARENZ_SYSTEM_PROMPT}

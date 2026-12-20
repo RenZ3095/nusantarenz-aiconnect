@@ -13,7 +13,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The app includes the home page, menu and allergen filters, location details, a local `/api/mcp` endpoint, and the Nusantarenz hero image at `public/images/nusantarenz-hero.jpg`.
 
-The visual palette uses gallery white (`#FFFFFF`), charred teak (`#141210`), warm plaster (`#F3F1EC`), wedelan indigo (`#1D2D44`), stone (`#5C5852`), and hairline rules (`#DDDAD2`), with Cormorant Garamond display type and Instrument Sans for interface text.
+The visual palette uses archival paper (`#EAE4D7` / `#F4F0E6`), charred ink (`#11100E`), vermilion lacquer (`#C23B22`), and hairline rules (`#CFC7B8`), with Instrument Serif display type, Hanken Grotesk for interface text, and Framer Motion for masked reveals and interactive dish/house transitions.
 
 ## Checks
 

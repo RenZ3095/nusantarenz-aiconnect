@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { AiChatInline } from "@tensorpass/aiconnect-react";
 import { formatIdr, MENU_ITEMS, type MenuCategory, type MenuItem } from "@/lib/restaurant";
 import {
@@ -38,23 +39,28 @@ function DishRow({
   onAsk: (item: MenuItem) => void;
 }) {
   return (
-    <article className="py-5">
+    <motion.article
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.24 }}
+      className="py-5"
+    >
       <div className="flex items-baseline justify-between gap-4">
         <div>
-          <h3 className="font-display text-xl font-medium text-[#141210]">
+          <h3 className="font-display text-2xl font-normal text-[#11100E]">
             {item.name}
           </h3>
-          <p className="text-xs italic text-[#5C5852]">{item.indonesianSubtitle}</p>
+          <p className="text-xs italic text-[#57524A]">{item.indonesianSubtitle}</p>
         </div>
-        <span className="shrink-0 text-sm font-medium tabular-nums text-[#141210]">
+        <span className="shrink-0 text-sm font-medium tabular-nums text-[#11100E]">
           {formatIdr(item.priceIdr)}
         </span>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">{item.description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-[#57524A]">{item.description}</p>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="text-[#5C5852]">
+        <span className="text-[#57524A]">
           {item.dietary.slice(0, 3).join(", ")}.{" "}
           {item.allergens.length > 0
             ? `Contains ${item.allergens.join(", ")}.`
@@ -63,12 +69,12 @@ function DishRow({
         <button
           type="button"
           onClick={() => onAsk(item)}
-          className="font-medium text-[#1D2D44] underline underline-offset-4 hover:text-[#141210]"
+          className="font-medium text-[#C23B22] underline underline-offset-4 hover:text-[#11100E]"
         >
           Ask about this dish
         </button>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -116,7 +122,7 @@ export function MenuExplorer() {
   return (
     <div className="grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-start">
       <div>
-        <div className="mb-8 space-y-4 border-b border-[#DDDAD2] pb-5">
+        <div className="mb-8 space-y-4 border-b border-[#11100E] pb-5">
           <div className="flex flex-wrap gap-6">
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
@@ -126,20 +132,25 @@ export function MenuExplorer() {
                   type="button"
                   onClick={() => setCategory(cat.id)}
                   aria-pressed={active}
-                  className={`border-b-2 pb-1.5 text-sm transition ${
-                    active
-                      ? "border-[#141210] font-medium text-[#141210]"
-                      : "border-transparent text-[#5C5852] hover:text-[#141210]"
+                  className={`relative pb-2 text-sm transition ${
+                    active ? "font-medium text-[#11100E]" : "text-[#57524A] hover:text-[#11100E]"
                   }`}
                 >
                   {cat.label}
+                  {active ? (
+                    <motion.span
+                      layoutId="menu-cat-line"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C23B22]"
+                    />
+                  ) : null}
                 </button>
               );
             })}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#5C5852]">Exclude:</span>
+            <span className="text-xs text-[#57524A]">Exclude:</span>
             {ALLERGEN_FILTERS.map((allergen) => {
               const active = excludedAllergens.includes(allergen);
               return (
@@ -148,10 +159,10 @@ export function MenuExplorer() {
                   type="button"
                   onClick={() => toggleAllergen(allergen)}
                   aria-pressed={active}
-                  className={`rounded-sm border px-2.5 py-1 text-xs capitalize transition ${
+                  className={`border px-2.5 py-1 text-xs capitalize transition ${
                     active
-                      ? "border-[#1D2D44] bg-[#1D2D44] font-medium text-white"
-                      : "border-[#DDDAD2] bg-white text-[#141210] hover:border-[#141210]"
+                      ? "border-[#C23B22] bg-[#C23B22] font-medium text-[#F4F0E6] line-through"
+                      : "border-[#11100E] bg-[#F4F0E6] text-[#11100E] hover:bg-[#11100E] hover:text-[#F4F0E6]"
                   }`}
                 >
                   {allergen}
@@ -162,11 +173,11 @@ export function MenuExplorer() {
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="border-b border-[#DDDAD2] py-8">
-            <h2 className="font-display text-2xl font-normal text-[#141210]">
+          <div className="border-b border-[#CFC7B8] py-8">
+            <h2 className="font-display text-2xl font-normal text-[#11100E]">
               No dishes match these filters
             </h2>
-            <p className="mt-1 text-sm text-[#5C5852]">
+            <p className="mt-1 text-sm text-[#57524A]">
               Try a different category or clear the allergens you selected.
             </p>
             <button
@@ -175,7 +186,7 @@ export function MenuExplorer() {
                 setCategory("all");
                 setExcludedAllergens([]);
               }}
-              className="mt-3 text-sm font-medium text-[#1D2D44] underline underline-offset-4"
+              className="mt-3 text-sm font-medium text-[#C23B22] underline underline-offset-4"
             >
               Clear filters
             </button>
@@ -184,10 +195,10 @@ export function MenuExplorer() {
           <div className="space-y-10">
             {groupedChapters.map((chapter) => (
               <section key={chapter.category} className="space-y-1">
-                <h2 className="font-display border-b border-[#141210] pb-2 text-2xl font-normal text-[#141210]">
+                <h2 className="font-display border-b border-[#11100E] pb-2 text-3xl font-normal text-[#11100E]">
                   {chapter.title}
                 </h2>
-                <div className="divide-y divide-[#DDDAD2]">
+                <div className="divide-y divide-[#CFC7B8]">
                   {chapter.items.map((item) => (
                     <DishRow key={item.id} item={item} onAsk={handleAskDish} />
                   ))}
@@ -196,7 +207,7 @@ export function MenuExplorer() {
             ))}
           </div>
         ) : (
-          <div className="divide-y divide-[#DDDAD2]">
+          <div className="divide-y divide-[#CFC7B8]">
             {filteredItems.map((item) => (
               <DishRow key={item.id} item={item} onAsk={handleAskDish} />
             ))}
@@ -205,8 +216,8 @@ export function MenuExplorer() {
       </div>
 
       <aside className="lg:sticky lg:top-24">
-        <div className="border border-[#DDDAD2] bg-[#F3F1EC] p-5">
-          <h2 className="font-display mb-3 text-2xl font-normal text-[#141210]">
+        <div className="border border-[#11100E] bg-[#F4F0E6] p-5">
+          <h2 className="font-display mb-3 text-2xl font-normal text-[#11100E]">
             Menu and allergen desk
           </h2>
           <AiChatInline

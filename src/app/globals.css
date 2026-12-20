@@ -4,45 +4,44 @@
 @import "@tensorpass/aiconnect-react/launchers.css";
 
 :root {
-  --nrz-white: #ffffff;
-  --nrz-teak: #141210;
-  --nrz-linen: #f3f1ec;
-  --nrz-indigo: #1d2d44;
-  --nrz-indigo-hover: #142032;
-  --nrz-stone: #5c5852;
-  --nrz-rule: #dddad2;
+  --nrz-paper: #eae4d7;
+  --nrz-paper-light: #f4f0e6;
+  --nrz-ink: #11100e;
+  --nrz-ink-muted: #57524a;
+  --nrz-lacquer: #c23b22;
+  --nrz-rule: #cfc7b8;
 
-  /* Align TensorPass AI Connect tokens with Nusantarenz's architectural palette */
-  --aic-bg: #ffffff;
-  --aic-surface: #f3f1ec;
-  --aic-surface-muted: #e9e6de;
-  --aic-border: #dddad2;
-  --aic-text: #141210;
-  --aic-text-muted: #5c5852;
-  --aic-accent: #1d2d44;
-  --aic-accent-contrast: #ffffff;
-  --aic-radius: 2px;
+  /* Align TensorPass AI Connect tokens with Nusantarenz's archival print palette */
+  --aic-bg: #f4f0e6;
+  --aic-surface: #eae4d7;
+  --aic-surface-muted: #dfd8c8;
+  --aic-border: #11100e;
+  --aic-text: #11100e;
+  --aic-text-muted: #57524a;
+  --aic-accent: #11100e;
+  --aic-accent-contrast: #f4f0e6;
+  --aic-radius: 0px;
   --aic-font: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: var(--nrz-white);
-    color: var(--nrz-teak);
+    background-color: var(--nrz-paper);
+    color: var(--nrz-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--nrz-white);
-    color: var(--nrz-teak);
+    background-color: var(--nrz-paper);
+    color: var(--nrz-ink);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
-    outline: 2px solid var(--nrz-indigo);
+    outline: 2px solid var(--nrz-lacquer);
     outline-offset: 3px;
   }
 
@@ -59,4 +58,45 @@
 .aic-composer input,
 .aic-search-input {
   line-height: 1.45;
+}
+
+/* Scoped print-house styling for TensorPass AI Connect search & suggestion chips */
+.nrz-search-frame .aic-search-bar {
+  border: 1px solid #11100e;
+  border-radius: 0;
+  background-color: #f4f0e6;
+}
+
+.nrz-search-frame .aic-suggestion {
+  border: 1px solid #cfc7b8;
+  border-radius: 0;
+  background-color: #eae4d7;
+  color: #11100e;
+}
+
+.nrz-search-frame .aic-suggestion:hover {
+  border-color: #11100e;
+  background-color: #11100e;
+  color: #f4f0e6;
+}
+
+@keyframes nrz-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nrz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nrz-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nrz-marquee-track {
+    animation: none;
+  }
 }
